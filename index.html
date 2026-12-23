@@ -41579,8 +41579,8 @@ window.ESSAYS['ar:8'] = {
                 { angle: 'How can clues about characters test careful understanding of a text?', secs: [], srcs: [] },
                 { angle: 'How can events and sequence clues encourage students to follow a text closely?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
                 { angle: 'How can vocabulary clues require readers to use context?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
-                { angle: 'How could a sequence of puzzles build towards a final solution?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
-                { angle: 'How could the design keep every reader involved?', secs: [['In progress', ['This point is still being written.']]], srcs: [] }
+                { angle: 'How can inference puzzles encourage students to support answers with evidence?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
+                { angle: 'How can testing the puzzles reveal whether they reward close reading rather than guessing?', secs: [['In progress', ['This point is still being written.']]], srcs: [] }
             ]
         };
     }
@@ -42452,6 +42452,329 @@ window.ESSAYS['ar:8'] = {
         ],
         14: [
             'The test with three groups is also a way to show a class why the evidence requirement matters, since the group without the key sentences usually scores like the group without the passage.'
+        ]
+    };
+    Object.keys(add).forEach(function (k) {
+        var i = parseInt(k, 10);
+        if (!P[idx].secs[i]) return;
+        P[idx].secs[i][1] = P[idx].secs[i][1].concat(add[k]);
+    });
+})();
+
+/* English 6 — Point 4: supporting answers with evidence */
+(function () {
+    var P = window.ESSAYS['en:6'].points, idx = 3;
+    P[idx] = {
+        angle: 'How can inference puzzles encourage students to support answers with evidence?',
+        secs: [
+            ['1. Introduction: The Answer and the Proof', [
+                'The previous three points of this project designed puzzles that require inference. This point asks a harder question: how does a puzzle get a student to show where the inference came from?',
+                'The difference is between an answer and a proof. A student who says that a character was frightened may be right, and a student who says it and cannot point to the sentence has not demonstrated that they read carefully.',
+                'Evidence matters for two reasons. It makes the answer checkable, so a class can settle a disagreement without appealing to the teacher, and it makes the reading visible, so a teacher can see which part of the passage was used.',
+                'This point argues that evidence should be a structural requirement of the puzzle rather than an instruction added to it, and it sets out what the research says about teaching students to justify answers, then the design rules that follow.',
+                'The argument matters for the whole project, because an escape room that accepts answers without evidence rewards confidence, and confidence is the quality a guessing student has most of.'
+            ]],
+            ['2. What Counts as Evidence', [
+                'Evidence in a reading puzzle can be one of three things, and a designer should know which is being asked for.',
+                'The first is a quotation or line reference from the passage, which is the strongest form because it can be checked by anyone holding the text.',
+                'The second is a paraphrase of a specific detail, which is weaker because the reader\u2019s wording can drift from the passage but is often more practical in a spoken answer.',
+                'The third is knowledge the reader brought to the text, such as an understanding of how people behave, which can support an inference but cannot by itself prove one. A clue that accepts only the third kind has stopped testing reading.'
+            ]],
+            ['3. Why Justifying Is Harder Than Answering', [
+                'Justifying an answer is a separate skill from producing one, and it fails for its own reasons.',
+                'A reader may have the right answer from a general impression and be unable to locate the detail that produced it. A reader may locate one supporting line and miss a second that complicates it. A reader may quote a line that supports a different claim.',
+                'Each of these failures is visible in the evidence rather than in the answer, which is why a puzzle that requires evidence diagnoses better than one that does not.',
+                'It also explains why a class can score well on comprehension questions and poorly on justification tasks: the first measures the conclusion and the second measures the route.'
+            ]],
+            ['4. The Evidence on Strategy Instruction', [
+                'The closest body of research concerns reading strategy instruction, which teaches students to monitor, question and justify as they read.',
+                'A meta-analysis by Mariska Okkinga and colleagues, published in Educational Psychology Review in 2018, examined the effects of reading-strategy interventions in whole-classroom settings, summarising fifty-two studies with 125 effect sizes.',
+                'The analysis found a very small effect on reading comprehension measured by standardised tests, with a Cohen\u2019s d of 0.186, and a small effect of 0.431 on researcher-developed comprehension tests. The effect on strategic ability was medium, at 0.786.',
+                'That pattern is important for a puzzle designer. Strategy instruction changes what students can do, more than it changes what a standardised test measures, which means a puzzle that asks students to show their strategy is measuring the thing that actually moved.'
+            ]],
+            ['5. Rubrics as the Scaffold for Evidence', [
+                'If evidence is a requirement, students need to know what counts as good evidence before they are asked for it, and the research on rubrics addresses exactly that.',
+                'A meta-analysis by Ernesto Panadero and colleagues, published in Educational Psychology Review in 2023, synthesised the effects of rubrics on academic performance, self-regulated learning and self-efficacy.',
+                'After correcting for publication bias, the authors found a moderate and positive effect in favour of rubrics on academic performance, with an effect size of 0.45 across twenty-one studies, and a small pooled effect for the other outcomes.',
+                'The practical implication is that the puzzle should publish its evidence standard in advance, in the form of two or three criteria, rather than judging evidence after the event.'
+            ]],
+            ['6. Self-Assessment and the Standard', [
+                'A second line of research concerns what happens when students apply the standard to their own work.',
+                'A meta-analysis by Zi Yan, Xiang Wang and David Boud, published in Assessment and Evaluation in Higher Education in 2021, examined the effect of self-assessment on academic performance and the role of explicitness.',
+                'The word explicitness in that title is the relevant one for a puzzle: self-assessment works better when the criteria are explicit, which is an argument for giving the class the evidence standard in words rather than in the teacher\u2019s head.',
+                'A rubric-referenced self-assessment approach, described in a 2012 article in the Journal of Chiropractic Education, makes the same point in a classroom setting, where students score their own work against criteria before submitting it.'
+            ]],
+            ['7. Claim, Evidence, Reasoning in Practice', [
+                'The clearest classroom version of the requirement comes from science education, where the claim-evidence-reasoning structure is widely used.',
+                'A study by Rinzin Wangmo and colleagues, published in the Journal of Pedagogical Sociology and Psychology, used a quasi-experimental design to test a claim, evidence and reasoning strategy in grade nine chemistry.',
+                'The quantitative data were collected using an achievement test, a scientific writing assessment and a survey, and the analysis of achievement and writing scores showed significant improvement in the mean difference for the students who were taught the strategy.',
+                'For an English puzzle, the structure translates directly: the claim is the inference, the evidence is the line, and the reasoning is the sentence that connects them.'
+            ]],
+            ['8. Evidence Inside a Game', [
+                'The question remains whether a game can carry an evidence requirement without turning into a worksheet.',
+                'A study by Robert Wallon and colleagues, published in the Journal of Science Education and Technology in 2017, described the implementation of a curriculum-integrated computer game for introducing scientific argumentation.',
+                'The design is a demonstration that argumentation can be embedded in a game rather than appended to it, which is the move this point recommends.',
+                'The transferable idea is that the game should not accept an answer until the evidence field is filled, because the interface then teaches the requirement without a teacher restating it.'
+            ]]
+        ],
+        srcs: []
+    };
+})();
+
+/* English 6 — Point 4: sections 9 to 14 */
+(function () {
+    var P = window.ESSAYS['en:6'].points, idx = 3;
+    var s = P[idx].secs;
+    s.push(['9. Rule One: Every Answer Carries a Line', [
+        'The first design rule is the simplest and the most powerful: an answer is not accepted unless it names the line that supports it.',
+        'The rule works because it makes the answer checkable. Two groups that disagree can compare lines rather than opinions, and the disagreement is settled by the text.',
+        'It also changes what a student does while reading, since a reader who knows that a line will be required reads with a pencil rather than a hope.',
+        'The rule should apply to wrong answers as well, because a group that cannot name a line for its answer has learned something more useful than a group that is simply told it is wrong.'
+            ]]);
+    s.push(['10. Rule Two: Publish the Standard First', [
+        'The second rule is that the evidence standard must be visible before the puzzle starts, not applied afterwards.',
+        'The rubric research described earlier supports this: rubrics improve performance when they are given in advance and understood, and they do little when they arrive as a mark scheme.',
+        'A workable standard for a school puzzle has three criteria: the line is from the passage, the line supports the claim rather than merely mentioning it, and the connection between the two is stated.',
+        'Three criteria are enough to be remembered and specific enough to be argued about, which is the combination a rubric needs to be used rather than filed.'
+            ]]);
+    s.push(['11. Rule Three: The Wrong Answer Must Be Traceable', [
+        'The third rule concerns the wrong answers, and it follows from the previous points in this project.',
+        'A wrong answer should be traceable to a line, because that is what makes the puzzle diagnostic. A group that chooses the wrong line has revealed exactly which part of the passage it misread.',
+        'This is different from a wrong answer that is simply implausible, which tells the teacher nothing except that the group did not read.',
+        'A designer can build this deliberately by choosing a distractor that a plausible misreading would support, and then checking that the misreading has a line of its own.'
+            ]]);
+    s.push(['12. Rule Four: Peers Check the Evidence', [
+        'The fourth rule is that evidence should be checked by another group rather than only by the teacher.',
+        'Peer checking is practical, because a teacher cannot read thirty evidence statements during a lesson, and it is pedagogically better, because checking a line requires the same skill as producing one.',
+        'The research on self-assessment supports the underlying principle: students improve when they apply explicit criteria to work, including their own.',
+        'A simple protocol is enough. Each group writes its claim and line on a card, the cards are swapped, and each group marks the card it receives against the three criteria before the answer is revealed.'
+            ]]);
+    s.push(['13. What the Requirement Does to Talk', [
+        'An evidence requirement changes the conversation in a classroom, and the change is usually visible within a lesson.',
+        'Without the requirement, a group argues about which answer sounds right. With it, the argument becomes a search, and the search produces rereading.',
+        'The requirement also gives quieter students a route into the discussion, because a line reference is a contribution that does not depend on confidence.',
+        'For a project about reading closely, that is the most important effect: the rule converts a discussion about opinions into a discussion about text.'
+            ]]);
+    s.push(['14. The Costs: Time, Marking and Formalism', [
+        'The requirement has costs, and a design that does not admit them will be abandoned.',
+        'The first cost is time. Requiring a line for every answer slows a puzzle down, which is why a set of four clues is more realistic than a set of ten.',
+        'The second is marking. Checking evidence takes longer than checking answers, which is why peer checking is part of the design rather than an optional extra.',
+        'The third is formalism: a student can learn to copy a line without understanding it. The third criterion, that the connection must be stated, exists to make that harder, and a teacher should watch for the student who supplies a line that merely mentions the right word.'
+            ]]);
+})();
+
+/* English 6 — Point 4: sections 15 to 17 and sources */
+(function () {
+    var P = window.ESSAYS['en:6'].points, idx = 3;
+    var s = P[idx].secs;
+    s.push(['15. A Worked Evidence-Required Clue', [
+        'The example below is illustrative rather than taken from a real puzzle set.',
+        'The passage describes a character who agrees to help and then arrives late. The clue asks how the character felt about helping, and offers three answers.',
+        'The answer field has three parts: the claim, the line, and the sentence that connects them. A group that writes only the claim receives nothing, and the card says so before the group starts.',
+        'The correct evidence is a line in which the character agrees too quickly, and the reasoning is that the speed of agreement is what makes the later lateness a change of mind rather than an accident.'
+            ]]);
+    s.push(['16. Testing Whether Evidence Is Really Required', [
+        'A class can test whether its puzzle really requires evidence, and the design is a comparison of three versions of the same clue.',
+        'One group answers the clue with no evidence requirement. A second answers with a line reference. A third answers with a line reference and a stated connection.',
+        'If the first group scores as well as the third, the clue can be answered without reading and the evidence requirement is decoration.',
+        'Any numbers from such a test are illustrative unless they are actually collected, and the honest report gives the number of students in each group and the individual answers.'
+            ]]);
+    s.push(['17. Conclusion', [
+        'Inference puzzles encourage students to support answers with evidence when the evidence is a structural requirement of the puzzle, when the standard is published in advance, when the wrong answers are traceable, and when peers check the evidence against explicit criteria.',
+        'The research supports the design. Strategy instruction has a medium effect on strategic ability and smaller effects on test scores; rubrics produce a moderate effect on performance; explicit criteria improve self-assessment; and the claim-evidence-reasoning structure has produced gains in classrooms and can be built into a game.',
+        'It also supplies the cautions. Requiring evidence costs time and marking, and a student can learn to copy a line without understanding it, so the requirement has to include a stated connection.',
+        'For the escape room, the conclusion is that the fourth lock should ask for a line, because a line is the point at which a reader who has been guessing discovers that the text can be checked.'
+            ]]);
+    P[idx].srcs = [
+        { title: 'Effectiveness of Reading-Strategy Interventions in Whole Classrooms: a Meta-Analysis', publisher: 'Okkinga et al., Educational Psychology Review (2018)', url: 'https://link.springer.com/article/10.1007/s10648-018-9445-7' },
+        { title: 'Effects of Rubrics on Academic Performance, Self-Regulated Learning, and Self-Efficacy: a Meta-analytic Review', publisher: 'Panadero et al., Educational Psychology Review (2023)', url: 'https://link.springer.com/article/10.1007/s10648-023-09823-4' },
+        { title: 'The effect of self-assessment on academic performance and the role of explicitness: a meta-analysis', publisher: 'Yan, Wang & Boud, Assessment and Evaluation in Higher Education (2021)', url: 'https://www.tandfonline.com/doi/full/10.1080/02602938.2021.2012644' },
+        { title: 'Empowering Student Learning Through Rubric-Referenced Self-Assessment', publisher: 'He et al., Journal of Chiropractic Education (2012), via PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3391778/' },
+        { title: 'Using of claim, evidence, and reasoning strategy in scientific explanation and argumentative writing skills of grade nine chemistry students', publisher: 'Wangmo et al., Journal of Pedagogical Sociology and Psychology', url: 'https://www.j-psp.com/article/using-of-claim-evidence-and-reasoning-strategy-in-scientific-explanation-and-argumentative-writing-16446' },
+        { title: 'Implementation of a Curriculum-Integrated Computer Game for Introducing Scientific Argumentation', publisher: 'Wallon et al., Journal of Science Education and Technology (2017), via PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6022856/' }
+    ];
+})();
+
+/* English 6 — Point 4: extension one */
+(function () {
+    var P = window.ESSAYS['en:6'].points, idx = 3;
+    var add = {
+        0: [
+            'It is also the point at which the project stops being about answers and starts being about arguments, since an answer can be marked right or wrong while an argument has to be met with evidence.'
+        ],
+        1: [
+            'This is the distinction the whole design turns on, and it is worth teaching explicitly rather than leaving it to be absorbed from the puzzle.'
+        ],
+        2: [
+            'The reason is that answering and justifying are two different tasks, and a student can be competent at the first while never having practised the second.'
+        ],
+        3: [
+            'The research described earlier in this point is useful here because it separates the two kinds of outcome instead of treating reading comprehension as a single score.'
+        ],
+        4: [
+            'A rubric that names the three criteria does more work than a rubric that names a mark, because the criteria can be applied by a student without a teacher.'
+        ],
+        5: [
+            'The standard also gives a group something to argue about that is not the teacher, which matters in a class where disagreement is often read as misbehaviour.'
+        ],
+        6: [
+            'The structure is simple enough to be written on a board, and it gives a group three sentences to produce instead of one.'
+        ],
+        7: [
+            'The puzzle form matters here, because a lock that will not open is a clearer signal than a mark in a margin.'
+        ],
+        8: [
+            'A rule that is stated once and applied every time is also easier to remember than a rule that changes with the clue.'
+        ],
+        9: [
+            'A published standard also protects the teacher from the accusation that the marking was arbitrary, which is a real risk when evidence is being judged.'
+        ],
+        10: [
+            'A traceable distractor also lets a teacher plan the reteaching, since the line a group chose tells the teacher which paragraph to return to.'
+        ],
+        11: [
+            'Peer checking also spreads the reading, because a group that checks another group has to read the passage again rather than remember it.'
+        ],
+        12: [
+            'The change is easiest to see in the first ten minutes of a lesson, when the talk is usually about what the answer probably is.'
+        ],
+        13: [
+            'The costs are worth stating in the project itself, because a design that hides its costs is a design that teachers stop using in the second term.'
+        ],
+        14: [
+            'An illustrative example is enough to show the shape of the task, provided the class understands that it is an example rather than a real puzzle.'
+        ],
+        15: [
+            'The comparison is worth running because it tests the design rather than the students, and a design that fails the test should be changed.'
+        ],
+        16: [
+            'The final lock of the escape room is therefore the one that asks for evidence, and it is the lock that decides whether the room taught reading or only rewarded guessing.'
+        ]
+    };
+    Object.keys(add).forEach(function (k) {
+        var i = parseInt(k, 10);
+        if (!P[idx].secs[i]) return;
+        P[idx].secs[i][1] = P[idx].secs[i][1].concat(add[k]);
+    });
+})();
+
+/* English 6 — Point 4: extension two */
+(function () {
+    var P = window.ESSAYS['en:6'].points, idx = 3;
+    var add = {
+        0: [
+            'A class that has played one evidence-required puzzle usually needs only one example before the rule makes sense.'
+        ],
+        1: [
+            'A group that has to say which line supports its answer is a group that has to decide what counts as support, and that decision is the lesson.'
+        ],
+        2: [
+            'Justifying is harder because the reader has to hold the claim and the line together and then say how they are connected.'
+        ],
+        3: [
+            'Effects that are small on a standardised test and larger on a strategy measure are exactly what a design like this should expect.'
+        ],
+        4: [
+            'The criteria also make peer checking possible, since a group cannot check another group against a mark but it can check against a sentence.'
+        ],
+        5: [
+            'The standard is also what makes the puzzle fair to the student who read carefully and guessed the wrong line.'
+        ],
+        6: [
+            'A three-part answer also gives the teacher a diagnostic, because the part that is missing names the skill that is missing.'
+        ],
+        7: [
+            'A game can make that signal visible in a way that a worksheet cannot, and the visibility is the whole reason for using a game.'
+        ],
+        8: [
+            'The rule also survives a change of passage, which is what makes it a rule rather than a feature of one puzzle.'
+        ],
+        9: [
+            'The published standard should be short enough to be read aloud at the start of the lesson, or it will not be used.'
+        ],
+        10: [
+            'A distractor built from a real misreading is harder to write than one built from a wrong fact, and it is the one that teaches.'
+        ],
+        11: [
+            'The protocol takes about four minutes in a class of thirty, which is the amount of time a lesson can spare for it.'
+        ],
+        12: [
+            'The talk also becomes more equal, because the group that finds the line first is not always the group that talks most.'
+        ],
+        13: [
+            'The time cost is the one most likely to sink the design, so a puzzle of four clues is a more honest ambition than a puzzle of ten.'
+        ],
+        14: [
+            'A class can also be asked to write the connecting sentence themselves, which is a short task that shows whether the reasoning is there.'
+        ],
+        15: [
+            'A test that shows no difference is a result worth reporting, because it tells the class that the clue was answerable without reading.'
+        ],
+        16: [
+            'The evidence requirement is therefore not an addition to the puzzle but the thing that makes it a reading task rather than a guessing game.'
+        ]
+    };
+    Object.keys(add).forEach(function (k) {
+        var i = parseInt(k, 10);
+        if (!P[idx].secs[i]) return;
+        P[idx].secs[i][1] = P[idx].secs[i][1].concat(add[k]);
+    });
+})();
+
+/* English 6 — Point 4: extension three */
+(function () {
+    var P = window.ESSAYS['en:6'].points, idx = 3;
+    var add = {
+        1: [
+            'A line reference is the smallest unit of evidence, and that is why it is the one a school puzzle should ask for first.'
+        ],
+        3: [
+            'The strategic-ability effect is the one that matters for an inference puzzle, because choosing a line is a strategic act.'
+        ],
+        5: [
+            'A group that has been given the criteria can also be asked to rewrite a weak answer until it meets them, which is a short and useful exercise.'
+        ],
+        7: [
+            'A puzzle also gives the class a shared object to argue about, which is easier to manage than an argument about a text nobody is looking at.'
+        ],
+        9: [
+            'The standard should also be repeated at the end of the lesson, when the class can see it applied to its own answers.'
+        ],
+        11: [
+            'The protocol also gives the teacher a record, since the marked cards show which criterion the class is weakest at.'
+        ],
+        13: [
+            'A teacher who tries the design for one lesson can judge the cost against the change in talk, which is the evidence that matters in a classroom.'
+        ],
+        15: [
+            'The class should be told in advance that the numbers are illustrative, so that nobody reports them as a finding.'
+        ]
+    };
+    Object.keys(add).forEach(function (k) {
+        var i = parseInt(k, 10);
+        if (!P[idx].secs[i]) return;
+        P[idx].secs[i][1] = P[idx].secs[i][1].concat(add[k]);
+    });
+})();
+
+/* English 6 — Point 4: extension four */
+(function () {
+    var P = window.ESSAYS['en:6'].points, idx = 3;
+    var add = {
+        2: [
+            'A student who can answer without a line has learned something about the passage and nothing about how to prove it.'
+        ],
+        6: [
+            'The structure is also the one used in science classrooms, which means a student meets it again rather than leaving it behind in English.'
+        ],
+        12: [
+            'The first ten minutes are also when a class decides what kind of lesson this is, so the requirement should be visible from the start.'
+        ],
+        14: [
+            'The connecting sentence is short enough that a group can write it on a card, which keeps the example inside one lesson.'
+        ],
+        16: [
+            'A room built this way rewards the reader who can point, and that is the habit the project set out to build.'
         ]
     };
     Object.keys(add).forEach(function (k) {
