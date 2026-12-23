@@ -39123,7 +39123,7 @@ window.ESSAYS['ar:8'] = {
                 { angle: 'Which revision methods support effective learning during examination week?', secs: [], srcs: [] },
                 { angle: 'How do the amount and timing of revision affect students\u2019 workload?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
                 { angle: 'How can short breaks be included without reducing useful study time?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
-                { angle: 'What kinds of support can schools and families provide during examination week?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
+                { angle: 'What kinds of support can students access when preparing for examinations?', secs: [['In progress', ['This point is still being written.']]], srcs: [] },
                 { angle: 'Which of these changes would make the biggest difference to students, and why?', secs: [['In progress', ['This point is still being written.']]], srcs: [] }
             ]
         };
@@ -39833,6 +39833,246 @@ window.ESSAYS['ar:8'] = {
         ],
         15: [
             'Whatever the class finds, the exercise teaches the difference between a break that restores and a break that merely interrupts, and that distinction is the one this point has been arguing for.'
+        ]
+    };
+    Object.keys(add).forEach(function (k) {
+        var i = parseInt(k, 10);
+        if (!P[idx].secs[i]) return;
+        P[idx].secs[i][1] = P[idx].secs[i][1].concat(add[k]);
+    });
+})();
+
+/* English 4 — Point 4: kinds of support students can access */
+(function () {
+    var P = window.ESSAYS['en:4'].points, idx = 3;
+    P[idx] = {
+        angle: 'What kinds of support can students access when preparing for examinations?',
+        secs: [
+            ['1. Introduction: Access, Not Provision', [
+                'The question in this point is carefully worded, and the wording matters. It does not ask what support schools provide; it asks what support students can access, which is a different question with a different answer.',
+                'Support that exists and support that is reached are two different quantities. A revision session that happens at four o\u2019clock is no use to a student who has to be home by four, and a feedback comment that a student cannot read is not feedback.',
+                'So the useful way to answer the question is to list the kinds of support that exist, and then to ask for each one what has to be true before a student can actually use it.',
+                'This point does that for four sources of support that a student in an examination week can draw on: teachers, family, peers and the school as an institution.',
+                'The argument is that the strongest support is not the most expensive, but the most reachable, and that reachability is something a school can design.'
+            ]],
+            ['2. A Map of the Four Sources', [
+                'The first source is the teacher, who holds two things a student needs in the last weeks: information about what will be examined, and judgement about the quality of the student\u2019s work.',
+                'The second source is the family, which controls time, space and quiet, and which can either protect an evening or consume it.',
+                'The third source is other students, who are available at hours when no adult is, and who often understand a difficulty in the terms in which it is actually experienced.',
+                'The fourth source is the school as an institution, which holds the timetable, the examination arrangements and the pastoral systems, and which is the only one of the four that can change the conditions for everyone at once.'
+            ]],
+            ['3. Four Kinds of Help', [
+                'It also helps to separate the kinds of help each source can give, because students often ask for one kind when they need another.',
+                'Informational support is knowing what to study and how the examination will be marked. Practical support is a quiet hour, a past paper, a lift home or a working printer.',
+                'Emotional support is being told that the week is hard and that the difficulty is not evidence of failure, which matters more than it sounds when a student is deciding whether to continue.',
+                'Structural support is the kind that changes the situation rather than the feeling: a deadline moved, extra time allowed, a room provided. It is the least discussed and often the most effective.'
+            ]],
+            ['4. Teacher Support: Feedback and Its Conditions', [
+                'The most researched form of teacher support is feedback, and the research gives a nuanced answer. John Hattie and Helen Timperley\u2019s review, published in the Review of Educational Research in 2007, describes feedback as one of the most powerful influences on learning and achievement.',
+                'The same review is careful to add that the impact can be either positive or negative, and that the type of feedback and the way it is given can be differentially effective.',
+                'That qualification is the practical content of the finding for a student. Feedback that says a piece of work is weak without saying what to do next can reduce performance rather than raise it.',
+                'So the accessible form of teacher support in an examination week is specific: a marked past paper with comments about the next step, rather than a general assessment of ability.'
+            ]],
+            ['5. Teacher Support: The Relationship Itself', [
+                'Support is also carried by the relationship rather than by any particular act. A meta-analysis by Debora Roorda and colleagues, published in the Review of Educational Research in 2011, examined the association between affective qualities of teacher\u2013student relationships and students\u2019 engagement and achievement.',
+                'The analysis was based on ninety-nine studies, covering students from preschool to high school, which makes it one of the broader summaries available on this question.',
+                'The practical implication is that a student who can approach a teacher with a question has access to a resource that a student who cannot does not, even when both sit in the same classroom.',
+                'For a school project, that is a reason to measure access and not only provision: the number of students who asked a question in the last fortnight is a better indicator than the number of revision sessions offered.'
+            ]],
+            ['6. Family Support: What Helps and What Does Not', [
+                'Family support is often assumed to help, and the evidence is more specific than the assumption. A meta-analysis by Nancy Hill and Diana Tyson, published in Developmental Psychology in 2009, examined parental involvement in middle school.',
+                'The authors found that parental involvement was positively associated with achievement, with one exception: parental help with homework.',
+                'Involvement that reflected academic socialization, meaning the communication of expectations and the linking of schoolwork to the student\u2019s future, had the strongest positive association with achievement.',
+                'The exception is worth dwelling on. Help with homework may become less useful as students get older, and the same review notes that by middle school many parents feel less able to assist, while adolescents want more autonomy over their work.'
+            ]]
+        ],
+        srcs: []
+    };
+})();
+
+/* English 4 — Point 4: sections 7 to 12 */
+(function () {
+    var P = window.ESSAYS['en:4'].points, idx = 3;
+    var s = P[idx].secs;
+    s.push(['7. Family Support of the Practical Kind', [
+        'The support that a family can offer most reliably is not academic at all. It is time, space, quiet and food, and each of these is a condition of studying rather than a form of teaching.',
+        'A table that is free for two hours, a household that agrees not to interrupt those hours, and a meal that does not arrive at nine in the evening are worth more in an examination week than a parent explaining a topic they last studied twenty years ago.',
+        'This is also the kind of support that is unevenly distributed. A student with a room and a desk has something that a student sharing a room with two siblings does not, and no amount of encouragement closes that gap.',
+        'Because it is practical, it is also the kind of support a school can partly supply, by providing a quiet room after lessons for students whose homes cannot offer one.'
+            ]]);
+    s.push(['8. Peer Support: Tutoring and Study Groups', [
+        'Peer support is the source students reach for first, because it is available at the hours when the need appears. The evidence is more encouraging than its informal reputation suggests.',
+        'A review by Francisco Alegre and colleagues, published in Heliyon in 2019, compiled data from forty-two independent studies of peer tutoring in secondary school mathematics.',
+        'Of the forty-two studies examined, 88 per cent showed positive effect sizes, with a mean close to medium, at a Cohen\u2019s d of 0.38, and the authors suggest same-age tutoring over cross-age tutoring for programmes of a certain length.',
+        'For an examination week the practical form is a pair or a small group that answers questions for each other, which is both peer support and the retrieval practice described earlier in this project.'
+            ]]);
+    s.push(['9. School Support: Access Arrangements', [
+        'The school as an institution holds a form of support that no individual teacher or family can provide: formal adjustments to the examination itself.',
+        'The Joint Council for Qualifications in the United Kingdom sets out access arrangements and reasonable adjustments for candidates with special educational needs, disabilities or temporary injuries, and publishes specific guidance for twenty-five per cent extra time and for twenty-six to fifty per cent extra time.',
+        'The same framework separates access arrangements, which are adjustments made before exams, from special consideration, which provides adjustments to marks or grades after exams for students affected by illness, injury or other circumstances at the time of assessment.',
+        'This is structural support in its purest form, and its accessibility is not automatic. It depends on evidence of need, on a school applying for it, and on somebody telling a student that it exists.'
+            ]]);
+    s.push(['10. School Support: Wellbeing and Pastoral Care', [
+        'The second institutional form of support is pastoral. Anna Freud\u2019s Mentally Healthy Schools programme provides schools and families with resources to understand and promote pupils\u2019 mental health and wellbeing, including material on risks and protective factors.',
+        'The relevance to an examination week is that a student who is anxious is not simply a student who needs encouragement; they are a student whose working memory is partly occupied by worry, which is the argument made earlier in this project.',
+        'Pastoral support is also the form of support most dependent on a student telling someone, which is why a school that makes the first step easy is providing something real.',
+        'A named adult, a drop-in hour and a known route to a counsellor are small institutional decisions that turn an abstract offer of help into something a student can use on a Tuesday.'
+            ]]);
+    s.push(['11. Paid Support and the Inequality It Carries', [
+        'One kind of support is bought, and it is the kind that most clearly separates students by household income. The Sutton Trust\u2019s report Shadow Schooling, published in 2016, examined the private tuition market in England and Wales.',
+        'The report finds that the market has expanded substantially over the last decade and is now worth up to two billion pounds, and that there is differential access to private tuition, with pupils from lower socio-economic backgrounds less likely to receive it despite being among those who would benefit most.',
+        'That is the sharpest version of the access question in this point. A student whose family can buy twenty hours of tutoring has a form of support that a classmate cannot obtain at any price, and the examination does not distinguish between them.',
+        'A school cannot abolish that difference, but it can make the free forms of support good enough to matter, and it can be honest about the gap rather than implying that effort alone explains results.'
+            ]]);
+    s.push(['12. Free Resources and What Access Means', [
+        'Beyond the four sources, there is a large supply of free material: past papers published by examination boards, revision guides in school libraries, and the explanations teachers give in class.',
+        'The catch is that free material is not the same as accessible material. A past paper without a mark scheme is a test; with a mark scheme it becomes a tool, and the difference is a decision somebody makes.',
+        'Access also depends on the form the material takes. A student without a printer cannot use a worksheet that must be printed, and a student without a quiet room cannot use a resource that requires concentration.',
+        'So the question to ask about any resource is not whether it exists but what a student needs in order to use it, and whether those needs are met for everyone in the class.'
+            ]]);
+})();
+
+/* English 4 — Point 4: sections 13 to 17 and sources */
+(function () {
+    var P = window.ESSAYS['en:4'].points, idx = 3;
+    var s = P[idx].secs;
+    s.push(['13. The Access Gap: Who Does Not Get Support', [
+        'If support were equally available, this point would be a list. It is not, because the students who most need support are often the least able to reach it.',
+        'The first group is students with responsibilities at home. A revision session after lessons is inaccessible to a student who collects a younger sibling, and no amount of encouragement changes the timetable.',
+        'The second group is students who do not know that support exists, which is a communication failure rather than a shortage. A school that publishes its arrangements in a corridor notice has provided support to the students who already walk past that corridor.',
+        'The third group is students who cannot ask. The reasons range from language to shyness to a history of being told that asking is a weakness, and each reason is a design problem for the school rather than a defect in the student.'
+            ]]);
+    s.push(['14. Asking Well: The Skill of Knowing What to Ask For', [
+        'A student who wants support has to do something that is rarely taught: name the specific thing they need.',
+        'Asking a teacher to explain the whole subject is a request that cannot be met. Asking which of two topics is more likely to appear, or asking for a mark scheme for a particular paper, is a request that can be answered in two minutes.',
+        'The same applies at home. Asking for quiet is vague; asking for the hour between seven and eight, with the television off, is a request that another person can agree to or refuse.',
+        'Teaching students to convert a feeling of being stuck into a specific request is a small curriculum addition with a large effect on access, because it turns an unusable offer of help into a usable one.'
+            ]]);
+    s.push(['15. What a School Can Do to Make Support Reachable', [
+        'The design question for a school is how to move support closer to the student rather than expecting the student to move closer to the support.',
+        'Four changes cost little: publish what support exists and when, in the same place students already look; run at least one session at a time that students with responsibilities can attend; make the mark schemes for past papers available rather than only the papers; and name an adult who can be approached without an appointment.',
+        'A fifth change costs money, and it is the one that closes the practical gap: a supervised quiet room after lessons for students whose homes cannot provide one.',
+        'Each of these is a decision rather than a policy, and each one converts support that exists into support that is accessed.'
+            ]]);
+    s.push(['16. Auditing Support in a Class', [
+        'A class can measure access rather than provision, and the method is a short anonymous survey rather than an experiment.',
+        'Four questions are enough: did you ask a teacher a question about the examination in the last two weeks; is there a quiet place at home where you can study for an hour; do you have someone to study with; and do you know how to get extra time or other adjustments if you need them.',
+        'The numbers from such a survey are illustrative unless they are actually collected and reported in full, and the honest report gives the count of students and the wording of each question rather than only a percentage.',
+        'The value of the exercise is that it makes the gap visible in a form a school can act on, because each question points to a specific change rather than to a general complaint.'
+            ]]);
+    s.push(['17. Conclusion', [
+        'Students can access four kinds of support while preparing for examinations: teachers, family, peers and the school as an institution, and each offers informational, practical, emotional or structural help.',
+        'The evidence on each is specific rather than general. Feedback is powerful but its effect depends on its type and delivery; parental involvement helps except when it takes the form of help with homework; peer tutoring shows positive effects in most studies; and formal access arrangements exist but depend on a school applying for them.',
+        'The strongest support is not the most expensive. A quiet hour, a mark scheme, a named adult and a specific request are cheaper than tutoring and reach more students, while paid support remains the clearest source of inequality in the list.',
+        'For a calmer examination week, the conclusion is that access is the variable a school can change, and that a support that cannot be reached has not been provided.'
+            ]]);
+    P[idx].srcs = [
+        { title: 'The Power of Feedback', publisher: 'Hattie & Timperley, Review of Educational Research (2007)', url: 'https://journals.sagepub.com/doi/10.3102/003465430298487' },
+        { title: 'The Influence of Affective Teacher\u2013Student Relationships on Students\u2019 School Engagement and Achievement: A Meta-Analytic Approach', publisher: 'Roorda et al., Review of Educational Research (2011)', url: 'https://journals.sagepub.com/doi/10.3102/0034654311421793' },
+        { title: 'Parental Involvement in Middle School: A Meta-Analytic Assessment of the Strategies That Promote Achievement', publisher: 'Hill & Tyson, Developmental Psychology (2009), via PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2782391/' },
+        { title: 'Peer tutoring and mathematics in secondary education: literature review, effect sizes, moderators, and implications for practice', publisher: 'Alegre et al., Heliyon (2019), via PubMed Central', url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6819807/' },
+        { title: 'Access Arrangements, Reasonable Adjustments and Special Consideration', publisher: 'Joint Council for Qualifications (JCQ)', url: 'https://www.jcq.org.uk/exams-office/access-arrangements-and-reasonable-adjustments/' },
+        { title: 'Mentally Healthy Schools', publisher: 'Anna Freud', url: 'https://www.annafreud.org/resources/schools-and-colleges/mentally-healthy-schools/' },
+        { title: 'Shadow Schooling: Private tuition and social mobility in the UK', publisher: 'The Sutton Trust (2016)', url: 'https://www.suttontrust.com/our-research/shadowschooling-private-tuition-social-mobility/' }
+    ];
+})();
+
+/* English 4 — Point 4: extension one */
+(function () {
+    var P = window.ESSAYS['en:4'].points, idx = 3;
+    var add = {
+        0: [
+            'A class that answers this question carefully ends up describing its own school rather than education in general, and that is a better project than a list of good intentions.'
+        ],
+        1: [
+            'The four sources are not interchangeable. A teacher can tell a student what the examiner wants; a parent cannot. A parent can decide that the house will be quiet at eight; a teacher cannot.'
+        ],
+        2: [
+            'Separating the kinds also helps a student diagnose a failure. If a week went badly, the useful question is which kind of support was missing rather than whether the student tried hard enough.'
+        ],
+        3: [
+            'The review makes the variation the centre of its argument rather than a footnote, which is why the practical advice is to ask what kind of comment a piece of work received, and whether it said anything about what to do next.'
+        ],
+        4: [
+            'For an examination week, the relationship shows up in small things: whether a student feels able to say that they do not understand, and whether the answer is a repetition of the same explanation or a different one.'
+        ],
+        5: [
+            'The distinction matters in practice. A parent who asks what the student intends to do after school is providing academic socialization; a parent who takes over a revision timetable is providing help that the evidence does not support.'
+        ],
+        6: [
+            'It is worth noting that practical support is also the form of support a student can negotiate, because it is concrete enough to be the subject of a conversation with a fixed outcome.'
+        ],
+        7: [
+            'The review also found that the effect sizes varied with the details of the programme, which is a reminder that peer support is a design question and not simply a matter of putting two students in a room.'
+        ]
+    };
+    Object.keys(add).forEach(function (k) {
+        var i = parseInt(k, 10);
+        if (!P[idx].secs[i]) return;
+        P[idx].secs[i][1] = P[idx].secs[i][1].concat(add[k]);
+    });
+})();
+
+/* English 4 — Point 4: extension two */
+(function () {
+    var P = window.ESSAYS['en:4'].points, idx = 3;
+    var add = {
+        8: [
+            'Access to formal adjustments depends on evidence, and evidence takes time to collect, which means a student who asks in the last week may be asking too late. That is a piece of information a school should publish in September rather than in June.'
+        ],
+        9: [
+            'The pastoral and the academic are often treated as separate systems in a school, and the examination week is exactly when they need to be one system, because a student who cannot concentrate is not helped by a revision plan they cannot follow.'
+        ],
+        10: [
+            'The report also matters for a project because it quantifies a form of support that is invisible in school data: the hours a family buys privately never appear in a timetable, yet they change what a student brings to the examination.'
+        ],
+        11: [
+            'A school can also reduce the cost of access by making the free materials complete, since a past paper with a mark scheme and a worked example is most of what a paid tutor would use in the first session.'
+        ],
+        12: [
+            'The same logic applies to a student with a disability or a long-term condition: the support exists in regulation, and the barrier is usually the process rather than the entitlement.'
+        ],
+        13: [
+            'A student who can name the specific request also gives the adult something to agree to, which is why the skill is worth practising in a class before the week that requires it.'
+        ],
+        14: [
+            'None of these changes requires a new budget line, and together they would move most of the support described in this point from existing to reachable.'
+        ],
+        15: [
+            'A class that runs this audit should repeat it after a term, because the interesting result is not the first set of numbers but whether anything moved.'
+        ],
+        16: [
+            'The question in this point therefore has an answer that is a list and a warning: the list is the four sources, and the warning is that a source a student cannot reach is not a source at all.'
+        ]
+    };
+    Object.keys(add).forEach(function (k) {
+        var i = parseInt(k, 10);
+        if (!P[idx].secs[i]) return;
+        P[idx].secs[i][1] = P[idx].secs[i][1].concat(add[k]);
+    });
+})();
+
+/* English 4 — Point 4: extension three */
+(function () {
+    var P = window.ESSAYS['en:4'].points, idx = 3;
+    var add = {
+        2: [
+            'Emotional support is also the kind most easily given by accident and most easily withheld by accident, since a student who is told nothing concludes that there is nothing to say.'
+        ],
+        5: [
+            'The review also notes that the amount and type of home-based involvement that is effective may change as students get older, which is a reason to ask the student what helps rather than to assume it.'
+        ],
+        7: [
+            'Peer support also has a limit worth naming: two students who share the same misunderstanding can confirm it for each other, which is why a pair works best when the answers can be checked against a mark scheme.'
+        ],
+        11: [
+            'A school project can also record what the free alternative to paid support actually is, which in most classes is a teacher, a library and a set of published papers rather than nothing at all.'
+        ],
+        14: [
+            'The audit also gives a school a way to talk about inequality without accusing anybody, because the questions ask about conditions rather than about effort.'
+        ],
+        16: [
+            'What remains is a single sentence that a student could act on tonight: ask for one specific thing from one person, and if the answer is no, ask a different person tomorrow.'
         ]
     };
     Object.keys(add).forEach(function (k) {
