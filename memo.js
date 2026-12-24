@@ -20,8 +20,17 @@
         busy: false,
         hist: [],
         research: null,
-        form: { student: '', teacher: '', subject: '', topic: '', point: '', question: '', school: SCHOOL }
+        form: { student: '', teacher: '', subject: '', topic: '', point: '', question: '', school: SCHOOL },
+        tok: '',
+        user: null,
+        chats: [],
+        cur: null,
+        researches: [],
+        saveT: null,
+        authView: 'login'
     };
+    var TOK_KEY = 'memo_tok_v1';
+    function APIURL(p) { return API.replace(/\/$/, '') + p; }
 
     /* ---------- أدوات صغيرة ---------- */
     function ar(n) { return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[Number(d)]; }); }
@@ -100,11 +109,47 @@
         '.mm-prev p{margin:0 0 7px}',
         '.mm-note{font-size:11px;color:#7b7476;margin-top:8px;line-height:1.6}',
         '@media (max-width:640px){.memo-panel{inset:0;width:auto;max-width:none;height:100%;max-height:none;border-radius:0;bottom:0}.mm{max-width:92%}}',
+        '.memo-head .mh-btn{margin-inline-start:auto;border:0;background:rgba(255,255,255,.18);color:#fff;width:32px;height:32px;border-radius:50%;font-size:15px;cursor:pointer;line-height:1}',
+        '.memo-head .mh-x{margin-inline-start:8px}',
+        '.memo-panel.locked .memo-body,.memo-panel.locked .mm-chips,.memo-panel.locked .mm-composer,.memo-panel.locked .mm-form{display:none}',
+        '.memo-auth{position:absolute;inset:0;background:#f7f5f3;z-index:5;display:flex;align-items:center;justify-content:center;padding:14px;overflow:auto}',
+        '.memo-auth[hidden]{display:none !important}',
+        '.ma-card{width:100%;max-width:344px;background:#fff;border:1px solid #eae9ea;border-radius:16px;padding:16px;box-shadow:0 10px 30px rgba(20,40,35,.08)}',
+        '.ma-t{font-weight:800;font-size:16px;color:#2b5a50;margin-bottom:4px}',
+        '.ma-s{font-size:12px;color:#6d6668;line-height:1.75;margin-bottom:12px}',
+        '.ma-f{margin-bottom:9px}',
+        '.ma-f label{display:block;font-size:11.5px;color:#585254;margin-bottom:4px}',
+        '.ma-f input,.ma-f select{width:100%;box-sizing:border-box;min-height:42px;padding:9px 11px;border:1px solid #e2e0e1;border-radius:10px;font:inherit;font-size:14px;background:#fff;color:#251f21}',
+        '.ma-f input:focus,.ma-f select:focus{outline:2px solid #4f8a7c;outline-offset:1px;border-color:transparent}',
+        '.ma-b{width:100%;border:0;border-radius:11px;padding:12px;font:inherit;font-weight:800;font-size:14px;background:#4f8a7c;color:#fff;cursor:pointer;margin-top:4px}',
+        '.ma-b[disabled]{opacity:.6;cursor:default}',
+        '.ma-err{background:#fff7f6;border:1px solid #f0d9d6;color:#8c2b23;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.7;margin-bottom:9px}',
+        '.ma-ok{background:#f1f8f5;border:1px solid #cfe6de;color:#22574c;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.7;margin-bottom:9px}',
+        '.ma-links{margin-top:11px;display:flex;flex-direction:column;gap:7px;text-align:center}',
+        '.ma-links button{border:0;background:none;color:#2b5a50;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:underline;padding:2px}',
+        '.ma-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:18px;font-weight:800;letter-spacing:2px;background:#eaf2ef;color:#1f4a41;border-radius:10px;padding:12px;text-align:center;margin:10px 0;direction:ltr}',
+        '.memo-drawer{position:absolute;inset:0;background:#fff;z-index:6;display:flex;flex-direction:column}',
+        '.memo-drawer[hidden]{display:none !important}',
+        '.md-head{display:flex;align-items:center;gap:8px;padding:11px 13px;border-bottom:1px solid #eae9ea}',
+        '.md-head .md-t{font-weight:800;font-size:15px;color:#2b5a50}',
+        '.md-head button{margin-inline-start:auto;border:0;background:#f1efee;border-radius:9px;padding:7px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;color:#3a3436}',
+        '.md-tabs{display:flex;gap:6px;padding:9px 12px 0}',
+        '.md-tab{flex:1;border:1px solid #e6e4e5;background:#f7f5f3;border-radius:10px 10px 0 0;padding:9px;font:inherit;font-size:12.5px;font-weight:700;color:#585254;cursor:pointer}',
+        '.md-tab.on{background:#fff;color:#2b5a50;border-bottom-color:#fff}',
+        '.md-list{flex:1;overflow:auto;padding:10px 12px 12px}',
+        '.md-item{width:100%;text-align:start;border:1px solid #eae9ea;background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;font:inherit;cursor:pointer;display:block}',
+        '.md-item .it{font-weight:700;font-size:13.5px;color:#251f21;line-height:1.5;display:block}',
+        '.md-item .im{font-size:11px;color:#7b7476;margin-top:4px;display:block}',
+        '.md-item.on{border-color:#4f8a7c;background:#f2f8f6}',
+        '.md-new{width:100%;border:1px dashed #bcd3cc;background:#f7fbfa;color:#2b5a50;border-radius:12px;padding:11px;font:inherit;font-weight:800;font-size:13px;cursor:pointer;margin-bottom:10px}',
+        '.md-empty{font-size:12.5px;color:#7b7476;text-align:center;padding:18px 6px;line-height:1.8}',
+        '.md-foot{padding:10px 12px 14px;border-top:1px solid #eae9ea}',
+        '.md-foot button{width:100%;border:1px solid #f0d9d6;background:#fff7f6;color:#8c2b23;border-radius:10px;padding:10px;font:inherit;font-weight:700;font-size:12.5px;cursor:pointer}',
         '@media print{.memo-panel,#memo-fab{display:none !important}}'
     ].join('');
 
     /* ---------- بناء الواجهة ---------- */
-    var fab, panel, bodyEl, inputEl, sendEl, chipsEl, formEl;
+    var fab, panel, bodyEl, inputEl, sendEl, chipsEl, formEl, authEl, drawerEl, menuBtn, whoEl;
 
     function build() {
         var st = document.createElement('style');
@@ -126,10 +171,13 @@
         panel.innerHTML = [
             '<div class="memo-head">',
             '<div class="mh-ava">م</div>',
-            '<div><div class="mh-t">ميمو</div><div class="mh-s">مساعدك في البحوث وأي سؤال</div></div>',
+            '<div><div class="mh-t">ميمو</div><div class="mh-s" id="memo-who">مساعدك في البحوث وأي سؤال</div></div>',
+            '<button class="mh-btn" id="memo-menu" type="button" aria-label="محادثاتي" hidden>☰</button>',
             '<button class="mh-x" type="button" aria-label="اقفل">×</button>',
             '</div>',
             '<div class="memo-body" id="memo-body"></div>',
+            '<div class="memo-auth" id="memo-auth" hidden></div>',
+            '<div class="memo-drawer" id="memo-drawer" hidden></div>',
             '<div class="mm-chips" id="memo-chips"></div>',
             '<div class="mm-composer">',
             '<textarea class="mm-in" id="memo-in" rows="1" placeholder="اكتب اللي انت عايزه…"></textarea>',
@@ -144,6 +192,11 @@
         sendEl = $('#memo-send', panel);
         chipsEl = $('#memo-chips', panel);
         formEl = $('#memo-form', panel);
+        authEl = $('#memo-auth', panel);
+        drawerEl = $('#memo-drawer', panel);
+        menuBtn = $('#memo-menu', panel);
+        whoEl = $('#memo-who', panel);
+        menuBtn.addEventListener('click', function () { openDrawer(); });
 
         fab.addEventListener('click', function () { toggle(true); });
         $('.mh-x', panel).addEventListener('click', function () { toggle(false); });
@@ -164,10 +217,9 @@
         panel.hidden = !open;
         fab.style.display = open ? 'none' : '';
         if (open) {
-            if (!bodyEl.children.length) {
-                bot('أهلًا بيك 👋 أنا ميمو، مساعدك هنا في الموقع.\nاسألني أي سؤال عادي، أو اضغط «اكتب بحث كامل» وأنا أكتب البحث بنفس تنسيق الموقع وأنزّله لك PDF.');
-            }
-            setTimeout(function () { try { inputEl.focus(); } catch (e) {} }, 120);
+            if (!S.user) authScreen(S.authView || 'login');
+            else { setLocked(false); if (!bodyEl.children.length) renderCurrent(); }
+            setTimeout(function () { try { if (S.user) inputEl.focus(); } catch (e) {} }, 120);
         }
     }
 
@@ -217,9 +269,11 @@
 
     /* ---------- استدعاء الـWorker (ستريم) ---------- */
     function streamCall(payload, onText) {
+        var hdrs = { 'content-type': 'application/json' };
+        if (S.tok) hdrs['authorization'] = 'Bearer ' + S.tok;
         return fetch(API, {
             method: 'POST',
-            headers: { 'content-type': 'application/json' },
+            headers: hdrs,
             body: JSON.stringify(payload)
         }).then(function (res) {
             if (!res.ok) {
@@ -277,6 +331,7 @@
     }
 
     function friendly(e) {
+        if (e && e.code === 'auth') { setTimeout(function () { authScreen('login'); }, 600); return 'لازم تسجل دخول تاني عشان تكمل.'; }
         if (e && e.code === 'quota') return 'الكوتة خلصت مؤقتًا — استنى دقيقة كده وجرب تاني 🙏';
         if (e && e.status === 429) return 'الكوتة خلصت مؤقتًا — استنى دقيقة كده وجرب تاني 🙏';
         if (e && e.message) return e.message;
@@ -287,14 +342,16 @@
     function onSend() {
         var t = trim(inputEl.value);
         if (!t || S.busy) return;
+        if (!S.user) { authScreen('login'); return; }
         inputEl.value = '';
         inputEl.style.height = 'auto';
         user(t);
+        pushMsg({ r: 'u', t: t });
         clearChips();
         S.busy = true;
         sendEl.disabled = true;
         var pr = progress('ميمو بيكتب…');
-        var hist = S.hist.slice(-10).concat([{ role: 'user', text: t }]);
+        var hist = modelHist();
         var acc = '';
         var bubbleEl = null;
         streamCall({ mode: 'chat', messages: hist }, function (add) {
@@ -305,7 +362,7 @@
         }).then(function () {
             pr.remove();
             if (!bubbleEl) bot('(مفيش رد)');
-            S.hist = hist.concat([{ role: 'model', text: acc }]).slice(-12);
+            if (acc) pushMsg({ r: 'b', t: acc });
         }).catch(function (e) {
             pr.remove();
             if (bubbleEl) { bubbleEl.className = 'mm err'; bubbleEl.textContent = friendly(e); }
@@ -491,7 +548,7 @@
         return n;
     }
 
-    function showResult(r) {
+    function showResult(r, noSave) {
         var w = researchWords(r);
         var d = document.createElement('div');
         d.className = 'mm-res';
@@ -531,6 +588,15 @@
             setTimeout(function () { btns[1].textContent = 'نسخ النص'; }, 2200);
         });
         btns[2].addEventListener('click', function () { openForm(); });
+
+        if (!noSave) {
+            r.created = r.created || Date.now();
+            r.words = w;
+            pushMsg({ r: 'res', res: r });
+            S.researches.unshift(r);
+            if (S.researches.length > 80) S.researches.length = 80;
+            persist();
+        }
     }
 
     /* ---------- ورقة البحث: نفس بلوكات الموقع ---------- */
@@ -760,8 +826,363 @@
         });
     }
 
+
+    /* ---------- الحساب والجلسة ---------- */
+    function apiFetch(path, opts) {
+        opts = opts || {};
+        var h = { 'content-type': 'application/json' };
+        if (S.tok) h['authorization'] = 'Bearer ' + S.tok;
+        return fetch(APIURL(path), {
+            method: opts.method || 'POST',
+            headers: h,
+            body: opts.body ? JSON.stringify(opts.body) : undefined
+        }).then(function (res) {
+            return res.json().catch(function () { return {}; }).then(function (j) {
+                if (!res.ok) {
+                    var e = new Error(j.message || ('مشكلة في السيرفر (' + res.status + ')'));
+                    e.code = j.error || String(res.status);
+                    e.status = res.status;
+                    throw e;
+                }
+                return j;
+            });
+        });
+    }
+
+    function setLocked(locked) {
+        panel.classList.toggle('locked', !!locked);
+        authEl.hidden = !locked;
+        if (menuBtn) menuBtn.hidden = !!locked;
+        if (locked) { drawerEl.hidden = true; }
+    }
+
+    function authScreen(view, errText) {
+        S.authView = view || 'login';
+        setLocked(true);
+        var v = S.authView;
+        var qs = ['اسم مدرستك؟', 'اسم أول مدرس ليك؟', 'اسم الشارع اللي ساكن فيه؟', 'لقبك في البيت؟', 'اسم صاحبك المفضل؟'];
+        var title = v === 'signup' ? 'اعمل حساب جديد' : (v === 'recover' ? 'استرجاع كلمة السر' : 'ادخل بحسابك');
+        var sub = v === 'signup'
+            ? 'اسم مستخدم وكلمة سر بس — وبعدها محادثاتك مع ميمو وأبحاثك بتتحفظ على حسابك.'
+            : (v === 'recover' ? 'اكتب كود الاسترجاع اللي خدته وقت التسجيل، أو جواب سؤال الأمان.' : 'سجل دخولك عشان تكمل مع ميمو، ومحادثاتك وأبحاثك ترجعلك زي ما سيبتها.');
+        var h = ['<div class="ma-card">',
+            '<div class="ma-t">' + title + '</div>',
+            '<div class="ma-s">' + sub + '</div>'];
+        if (errText) h.push('<div class="ma-err">' + esc(errText) + '</div>');
+        if (v === 'signup') {
+            h.push('<div class="ma-f"><label for="ma-name">اسمك</label><input id="ma-name" placeholder="اسمك الثلاثي" autocomplete="name"></div>');
+            h.push('<div class="ma-f"><label for="ma-user">اسم المستخدم</label><input id="ma-user" placeholder="مثال: ahmed7" autocapitalize="none" autocomplete="username" dir="ltr"></div>');
+            h.push('<div class="ma-f"><label for="ma-pass">كلمة السر</label><input id="ma-pass" type="password" placeholder="٦ حروف على الأقل" autocomplete="new-password"></div>');
+            h.push('<div class="ma-f"><label for="ma-q">سؤال الأمان</label><select id="ma-q">' + qs.map(function (q) { return '<option value="' + esc(q) + '">' + esc(q) + '</option>'; }).join('') + '</select></div>');
+            h.push('<div class="ma-f"><label for="ma-a">جواب سؤال الأمان</label><input id="ma-a" placeholder="الجواب" autocomplete="off"></div>');
+            h.push('<button class="ma-b" id="ma-go" type="button">أعمل الحساب</button>');
+            h.push('<div class="ma-links"><button type="button" id="ma-sw">عندي حساب بالفعل — أدخل</button></div>');
+        } else if (v === 'recover') {
+            h.push('<div class="ma-f"><label for="ma-user">اسم المستخدم</label><input id="ma-user" autocapitalize="none" autocomplete="username" dir="ltr"></div>');
+            h.push('<div class="ma-f"><label for="ma-code">كود الاسترجاع</label><input id="ma-code" placeholder="XXXX-XXXX-XXXX" dir="ltr" autocapitalize="characters"></div>');
+            h.push('<div class="ma-s" style="margin:0 0 8px">مش لاقي الكود؟ سيب الخانة دي فاضية واكتب جواب سؤال الأمان بدل منه.</div>');
+            h.push('<div class="ma-f"><label for="ma-ans">جواب سؤال الأمان (اختياري)</label><input id="ma-ans" autocomplete="off"></div>');
+            h.push('<div class="ma-f"><label for="ma-pass">كلمة السر الجديدة</label><input id="ma-pass" type="password" autocomplete="new-password"></div>');
+            h.push('<button class="ma-b" id="ma-go" type="button">غيّر كلمة السر وادخل</button>');
+            h.push('<div class="ma-links"><button type="button" id="ma-sw">رجوع للدخول</button></div>');
+        } else {
+            h.push('<div class="ma-f"><label for="ma-user">اسم المستخدم</label><input id="ma-user" autocapitalize="none" autocomplete="username" dir="ltr"></div>');
+            h.push('<div class="ma-f"><label for="ma-pass">كلمة السر</label><input id="ma-pass" type="password" autocomplete="current-password"></div>');
+            h.push('<button class="ma-b" id="ma-go" type="button">دخول</button>');
+            h.push('<div class="ma-links"><button type="button" id="ma-sw">معنديش حساب — أعمل حساب جديد</button><button type="button" id="ma-rc">نسيت كلمة السر</button></div>');
+        }
+        h.push('</div>');
+        authEl.innerHTML = h.join('');
+
+        var go = $('#ma-go', authEl);
+        if (go) go.addEventListener('click', function () {
+            if (v === 'signup') doSignup();
+            else if (v === 'recover') doRecover();
+            else doLogin();
+        });
+        var sw = $('#ma-sw', authEl);
+        if (sw) sw.addEventListener('click', function () { authScreen(v === 'signup' ? 'login' : (v === 'recover' ? 'login' : 'signup')); });
+        var rc = $('#ma-rc', authEl);
+        if (rc) rc.addEventListener('click', function () { authScreen('recover'); });
+        var passEl = $('#ma-pass', authEl);
+        if (passEl) passEl.addEventListener('keydown', function (e) { if (e.key === 'Enter') go.click(); });
+    }
+
+    function busyBtn(btn, on, label) {
+        if (!btn) return;
+        btn.disabled = !!on;
+        if (on) { btn.setAttribute('data-old', btn.textContent); btn.textContent = label || 'لحظة…'; }
+        else if (btn.getAttribute('data-old')) btn.textContent = btn.getAttribute('data-old');
+    }
+
+    function doLogin() {
+        var u = trim(($('#ma-user', authEl) || {}).value);
+        var p = ($('#ma-pass', authEl) || {}).value || '';
+        if (!u || !p) return authScreen('login', 'اكتب اسم المستخدم وكلمة السر.');
+        var btn = $('#ma-go', authEl);
+        busyBtn(btn, true, 'بيدخل…');
+        apiFetch('/auth/login', { body: { username: u, password: p } }).then(function (j) {
+            afterLogin(j);
+        }).catch(function (e) {
+            busyBtn(btn, false);
+            authScreen('login', friendly(e));
+        });
+    }
+
+    function doSignup() {
+        var name = trim(($('#ma-name', authEl) || {}).value);
+        var u = trim(($('#ma-user', authEl) || {}).value);
+        var p = ($('#ma-pass', authEl) || {}).value || '';
+        var q = ($('#ma-q', authEl) || {}).value || '';
+        var a = trim(($('#ma-a', authEl) || {}).value);
+        if (!name) return authScreen('signup', 'اكتب اسمك.');
+        if (!u) return authScreen('signup', 'اختار اسم مستخدم.');
+        if (p.length < 6) return authScreen('signup', 'كلمة السر لازم ٦ حروف على الأقل.');
+        if (!a) return authScreen('signup', 'اكتب جواب سؤال الأمان (هيفيدك لو نسيت كلمة السر).');
+        var btn = $('#ma-go', authEl);
+        busyBtn(btn, true, 'بيعمل الحساب…');
+        apiFetch('/auth/signup', { body: { name: name, username: u, password: p, question: q, answer: a } }).then(function (j) {
+            afterLogin(j, true).then(function () { recoveryScreen(j.recoveryCode); });
+        }).catch(function (e) {
+            busyBtn(btn, false);
+            authScreen('signup', friendly(e));
+        });
+    }
+
+    function recoveryScreen(code) {
+        setLocked(true);
+        authEl.innerHTML = [
+            '<div class="ma-card">',
+            '<div class="ma-t">حسابك جاهز ✓</div>',
+            '<div class="ma-s">الكود ده هو مفتاحك لو نسيت كلمة السر. اكتبه في مكان آمن (ورقة أو نوت على تليفونك) — مش هيظهر تاني.</div>',
+            '<div class="ma-code">' + esc(code || '') + '</div>',
+            '<button class="ma-b" id="ma-copy" type="button">انسخ الكود</button>',
+            '<button class="ma-b" id="ma-done" type="button" style="background:#f1efee;color:#3a3436;border:1px solid #e6e4e5;margin-top:8px">حفظته — يلا نبدأ</button>',
+            '<div class="ma-s" style="margin-top:10px">وكمان سؤال الأمان اللي اخترته ينفع لإعادة تعيين كلمة السر.</div>',
+            '</div>'
+        ].join('');
+        $('#ma-copy', authEl).addEventListener('click', function () {
+            var btn = $('#ma-copy', authEl);
+            try { navigator.clipboard.writeText(code); } catch (e) {}
+            btn.textContent = 'اتنسخ ✓';
+        });
+        $('#ma-done', authEl).addEventListener('click', function () {
+            setLocked(false);
+            if (!bodyEl.children.length) renderCurrent();
+        });
+    }
+
+    function doRecover() {
+        var u = trim(($('#ma-user', authEl) || {}).value);
+        var code = trim(($('#ma-code', authEl) || {}).value);
+        var ans = trim(($('#ma-ans', authEl) || {}).value);
+        var p = ($('#ma-pass', authEl) || {}).value || '';
+        if (!u) return authScreen('recover', 'اكتب اسم المستخدم.');
+        if (!code && !ans) return authScreen('recover', 'اكتب كود الاسترجاع أو جواب سؤال الأمان.');
+        if (p.length < 6) return authScreen('recover', 'كلمة السر الجديدة لازم ٦ حروف على الأقل.');
+        var btn = $('#ma-go', authEl);
+        busyBtn(btn, true, 'بيغيّر…');
+        var body = { username: u, newPassword: p };
+        if (code) body.code = code; else body.answer = ans;
+        apiFetch('/auth/recover', { body: body }).then(function (j) {
+            afterLogin(j).then(function () { recoveryScreen(j.recoveryCode); });
+        }).catch(function (e) {
+            busyBtn(btn, false);
+            authScreen('recover', friendly(e));
+        });
+    }
+
+    function afterLogin(j, quiet) {
+        S.tok = j.token || S.tok;
+        S.user = j.user || S.user;
+        try { if (S.tok) localStorage.setItem(TOK_KEY, S.tok); } catch (e) {}
+        if (whoEl) whoEl.textContent = 'أهلاً ' + ((S.user && S.user.name) || '');
+        return loadData().then(function () {
+            setLocked(false);
+            renderCurrent();
+        });
+    }
+
+    function doLogoutLocal() {
+        S.tok = '';
+        S.user = null;
+        S.chats = [];
+        S.cur = null;
+        S.researches = [];
+        try { localStorage.removeItem(TOK_KEY); } catch (e) {}
+        bodyEl.innerHTML = '';
+        if (whoEl) whoEl.textContent = 'مساعدك في البحوث وأي سؤال';
+        authScreen('login');
+    }
+
+    function doLogout() {
+        apiFetch('/auth/logout', { body: {} }).catch(function () {});
+        doLogoutLocal();
+    }
+
+    /* ---------- البيانات: محادثات وأبحاث محفوظة ---------- */
+    function loadData() {
+        return apiFetch('/data', { method: 'GET' }).then(function (j) {
+            var d = (j && j.data) || {};
+            S.chats = Array.isArray(d.chats) ? d.chats : [];
+            S.researches = Array.isArray(d.researches) ? d.researches : [];
+            S.cur = S.chats[0] || null;
+        }).catch(function (e) {
+            if (e && e.status === 401) { doLogoutLocal(); return; }
+            S.chats = []; S.researches = []; S.cur = null;
+        });
+    }
+
+    function persist() {
+        if (!S.tok || !S.user) return;
+        if (S.saveT) clearTimeout(S.saveT);
+        S.saveT = setTimeout(function () {
+            S.saveT = null;
+            apiFetch('/data', { body: { chats: S.chats.slice(0, 60), researches: S.researches.slice(0, 80) } })
+                .catch(function (e) { if (e && e.status === 401) doLogoutLocal(); });
+        }, 700);
+    }
+
+    function newId() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+
+    function curChat() {
+        if (!S.cur) {
+            S.cur = { id: newId(), title: '', created: Date.now(), updated: Date.now(), msgs: [] };
+            S.chats.unshift(S.cur);
+        }
+        return S.cur;
+    }
+
+    function pushMsg(m) {
+        var c = curChat();
+        c.msgs.push(m);
+        c.updated = Date.now();
+        if (!c.title && m.r === 'u' && m.t) c.title = trim(m.t).slice(0, 60);
+        if (c.msgs.length > 250) c.msgs = c.msgs.slice(-250);
+        var i = S.chats.indexOf(c);
+        if (i > 0) { S.chats.splice(i, 1); S.chats.unshift(c); }
+        persist();
+    }
+
+    function modelHist() {
+        var out = [];
+        var c = S.cur;
+        ((c && c.msgs) || []).forEach(function (m) {
+            if (m.r === 'u') out.push({ role: 'user', text: m.t });
+            else if (m.r === 'b') out.push({ role: 'model', text: m.t });
+        });
+        return out.slice(-12);
+    }
+
+    function renderCurrent() {
+        bodyEl.innerHTML = '';
+        var c = S.cur;
+        var msgs = (c && c.msgs) || [];
+        if (!msgs.length) {
+            bot('أهلًا بيك 👋 أنا ميمو، مساعدك هنا في الموقع.\nاسألني أي سؤال عادي، أو اضغط «اكتب بحث كامل» وأنا أكتب البحث بنفس تنسيق الموقع وأنزّله لك PDF.\n\nمحادثاتك وأبحاثك بتتحفظ على حسابك — تلاقيها في «☰» فوق.');
+            renderChips();
+            return;
+        }
+        msgs.forEach(function (m) {
+            if (m.r === 'u') user(m.t);
+            else if (m.r === 'x') err(m.t);
+            else if (m.r === 'res') { try { showResult(m.res, true); } catch (e) {} }
+            else bot(m.t);
+        });
+        renderChips();
+    }
+
+    function newChat() {
+        S.cur = { id: newId(), title: '', created: Date.now(), updated: Date.now(), msgs: [] };
+        S.chats.unshift(S.cur);
+        if (S.chats.length > 60) S.chats.length = 60;
+        persist();
+        drawerEl.hidden = true;
+        renderCurrent();
+    }
+
+    function openChat(id) {
+        var c = null;
+        for (var i = 0; i < S.chats.length; i++) if (S.chats[i].id === id) c = S.chats[i];
+        if (!c) return;
+        S.cur = c;
+        drawerEl.hidden = true;
+        renderCurrent();
+    }
+
+    function dt(ts) {
+        try {
+            var d = new Date(Number(ts) || Date.now());
+            var p = function (n) { return (n < 10 ? '0' : '') + n; };
+            return ar(d.getFullYear()) + '/' + ar(p(d.getMonth() + 1)) + '/' + ar(p(d.getDate())) + ' — ' + ar(p(d.getHours())) + ':' + ar(p(d.getMinutes()));
+        } catch (e) { return ''; }
+    }
+
+    function openDrawer() {
+        if (!S.user) return;
+        drawerEl.hidden = false;
+        renderDrawer('chats');
+    }
+
+    function renderDrawer(tab) {
+        var h = ['<div class="md-head"><span class="md-t">' + ((S.user && S.user.name) || 'حسابي') + '</span><button type="button" id="md-close">اقفل</button></div>'];
+        h.push('<div class="md-tabs">');
+        h.push('<button type="button" class="md-tab' + (tab === 'chats' ? ' on' : '') + '" id="md-t1">💬 محادثاتي (' + ar(S.chats.length) + ')</button>');
+        h.push('<button type="button" class="md-tab' + (tab === 'res' ? ' on' : '') + '" id="md-t2">📄 أبحاثي (' + ar(S.researches.length) + ')</button>');
+        h.push('</div><div class="md-list">');
+        if (tab === 'res') {
+            if (!S.researches.length) h.push('<div class="md-empty">لسه مفيش أبحاث محفوظة.<br>اضغط «اكتب بحث كامل» وأول بحث هيتحفظ هنا.</div>');
+            S.researches.forEach(function (r, i) {
+                h.push('<button type="button" class="md-item" data-res="' + i + '"><span class="it">' + esc(r.title || 'بحث') + '</span>' +
+                    '<span class="im">' + esc(r.subject || '') + (r.point ? ' — ' + esc(String(r.point).slice(0, 50)) : '') + ' · ' + ar(r.words || 0) + ' كلمة · ' + dt(r.created) + '</span></button>');
+            });
+        } else {
+            h.push('<button type="button" class="md-new" id="md-new">＋ محادثة جديدة</button>');
+            if (!S.chats.length) h.push('<div class="md-empty">لسه مفيش محادثات.</div>');
+            S.chats.forEach(function (c) {
+                h.push('<button type="button" class="md-item' + (S.cur && S.cur.id === c.id ? ' on' : '') + '" data-chat="' + esc(c.id) + '">' +
+                    '<span class="it">' + esc(c.title || 'محادثة جديدة') + '</span>' +
+                    '<span class="im">' + ar((c.msgs || []).length) + ' رسالة · ' + dt(c.updated) + '</span></button>');
+            });
+        }
+        h.push('</div><div class="md-foot"><button type="button" id="md-out">تسجيل خروج</button></div>');
+        drawerEl.innerHTML = h.join('');
+
+        $('#md-close', drawerEl).addEventListener('click', function () { drawerEl.hidden = true; });
+        $('#md-t1', drawerEl).addEventListener('click', function () { renderDrawer('chats'); });
+        $('#md-t2', drawerEl).addEventListener('click', function () { renderDrawer('res'); });
+        $('#md-out', drawerEl).addEventListener('click', function () { doLogout(); });
+        var nb = $('#md-new', drawerEl);
+        if (nb) nb.addEventListener('click', function () { newChat(); });
+        Array.prototype.forEach.call(drawerEl.querySelectorAll('[data-chat]'), function (b) {
+            b.addEventListener('click', function () { openChat(b.getAttribute('data-chat')); });
+        });
+        Array.prototype.forEach.call(drawerEl.querySelectorAll('[data-res]'), function (b) {
+            b.addEventListener('click', function () {
+                var r = S.researches[Number(b.getAttribute('data-res'))];
+                drawerEl.hidden = true;
+                if (r) { bodyEl.innerHTML = ''; showResult(r, true); }
+            });
+        });
+    }
+
     /* ---------- ابدأ ---------- */
-    function boot() { build(); }
+    function boot() {
+        build();
+        try { S.tok = localStorage.getItem(TOK_KEY) || ''; } catch (e) { S.tok = ''; }
+        if (!S.tok) { setLocked(true); authScreen('login'); return; }
+        apiFetch('/auth/me', { method: 'GET' }).then(function (j) {
+            S.user = j.user || null;
+            if (whoEl) whoEl.textContent = 'أهلًا ' + ((S.user && S.user.name) || '');
+            return loadData().then(function () { setLocked(false); if (S.open) renderCurrent(); });
+        }).catch(function () {
+            S.tok = '';
+            try { localStorage.removeItem(TOK_KEY); } catch (e) {}
+            S.user = null;
+            setLocked(true);
+            authScreen('login');
+        });
+    }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
 
