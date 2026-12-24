@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#05060d">
+<meta name="theme-color" content="#05030f">
 <title>Solo Leveling System</title>
+<link rel="manifest" href="/solo/manifest.json">
+<link rel="apple-touch-icon" href="/solo/icon-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/solo/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/solo/icon-512.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Solo System">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
@@ -174,6 +182,38 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
 .lvstats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0 6px}
 .lvstats div{font-size:12px;color:#cfe4ff;padding:8px;border-radius:10px;border:1px solid rgba(168,85,247,.3);background:rgba(20,12,44,.7)}
 .lvstats b{color:#fff}
+
+/* ---------- guide (character + speech bubble) ---------- */
+.qh{width:24px;height:24px;border-radius:50%;border:1px solid rgba(120,200,255,.5);background:rgba(12,20,44,.9);
+  color:#9fd8ff;font:700 13px/1 Cairo,sans-serif;display:inline-flex;align-items:center;justify-content:center;
+  margin-inline-start:8px;cursor:pointer;vertical-align:middle;box-shadow:0 0 10px rgba(76,201,255,.35)}
+.qh:active{transform:scale(.92)}
+.player .qh{position:absolute;top:10px;left:10px;margin:0}
+#guide{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;align-items:flex-end;direction:ltr;
+  padding:0 10px calc(6px + env(safe-area-inset-bottom)) 4px;pointer-events:none}
+#guide[hidden]{display:none}
+#guide .gchar{height:138px;width:auto;flex:0 0 auto;pointer-events:none;
+  filter:drop-shadow(0 0 14px rgba(80,170,255,.85)) drop-shadow(0 0 30px rgba(139,92,246,.6));
+  animation:gfloat 3.4s ease-in-out infinite}
+@keyframes gfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+#guide .bubble{position:relative;flex:1 1 auto;margin:0 0 30px 6px;padding:12px 14px 10px;border-radius:16px;
+  direction:rtl;pointer-events:auto;border:1px solid rgba(120,200,255,.55);
+  background:linear-gradient(180deg,rgba(18,22,56,.97),rgba(30,14,62,.97));
+  box-shadow:0 0 26px rgba(76,201,255,.35),inset 0 0 26px rgba(139,92,246,.28);
+  animation:pop .28s ease}
+#guide .bubble:after{content:'';position:absolute;bottom:-7px;left:16px;width:14px;height:14px;
+  background:rgba(30,14,62,.97);border-left:1px solid rgba(120,200,255,.55);border-bottom:1px solid rgba(120,200,255,.55);
+  transform:rotate(45deg)}
+#guide .gname{font-size:11px;font-weight:700;color:#8fd6ff;letter-spacing:.5px;margin-bottom:4px;
+  text-shadow:0 0 10px rgba(76,201,255,.8)}
+#guide .btxt{font-size:13.5px;line-height:1.65;color:#e8f1ff}
+#guide .bbtns{display:flex;gap:8px;margin-top:10px;justify-content:flex-start}
+#guide .gbtn{border:0;border-radius:10px;padding:8px 16px;font:700 13px Cairo,sans-serif;cursor:pointer;
+  background:linear-gradient(180deg,#6ee0ff,#3aa6f0);color:#031225;box-shadow:0 0 16px rgba(76,201,255,.6)}
+#guide .gbtn.ghost{background:transparent;color:#bcd6ff;border:1px solid rgba(140,190,255,.45);box-shadow:none}
+#guide .gbtn:active{transform:scale(.96)}
+@media(min-width:520px){#guide .gchar{height:170px}#guide .bubble{max-width:520px}#guide{padding-left:24px}}
+
 /* ---------- toast ---------- */
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);z-index:80;opacity:0;
   transition:.35s;pointer-events:none;max-width:92vw}
@@ -225,11 +265,13 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
     <div class="res">
       <span class="chip"><svg class="ic"><use href="#i-gem"/></svg> <b id="gems">0</b></span>
       <span class="chip"><svg class="ic"><use href="#i-coin"/></svg> <b id="gold">0</b></span>
+      <button class="icon" id="helpSettings" type="button" aria-label="شرح الإعدادات">؟</button>
       <button class="icon" id="settingsBtn" type="button" aria-label="الإعدادات">⚙</button>
     </div>
   </header>
 
-  <section class="card player holo">
+  <section class="card player holo" id="home" data-tip-sec="home">
+    <button class="qh" data-tip="home" type="button" aria-label="شرح الصفحة">؟</button>
     <img class="avatar" src="hero.jpg" alt="الصورة الرمزية للاعب">
     <div class="pinfo">
       <div class="pname"><span id="name">Shadow King</span><button id="editName" type="button" aria-label="تغيير الاسم">✎</button></div>
@@ -259,16 +301,16 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
     <button type="button" data-go="shop"><em><svg class="ic"><use href="#i-cart"/></svg></em><span>المتجر</span></button>
   </nav>
 
-  <section class="card holo" id="training">
-    <h2>المهمة اليومية</h2>
+  <section class="card holo" id="training" data-tip-sec="training">
+    <h2>المهمة اليومية<button class="qh" data-tip="training" type="button" aria-label="شرح التدريب">؟</button></h2>
     <div class="mTitle">تطوير القدرات البدنية</div>
     <div id="exList"></div>
     <div class="trainbar"><i id="trainfill"></i><span id="trainlabel">جاري التدريب…</span></div>
     <div class="doneMsg" id="trainDone">اكتمل التدريب! +10 جوهر +100 خبرة +1 مفتاح</div>
   </section>
 
-  <section class="card holo" id="missions">
-    <h2>المهام</h2>
+  <section class="card holo" id="missions" data-tip-sec="missions">
+    <h2>المهام<button class="qh" data-tip="missions" type="button" aria-label="شرح المهام">؟</button></h2>
     <div class="tabs">
       <button type="button" class="on" data-tab="daily">اليومية</button>
       <button type="button" data-tab="weekly">الأسبوعية</button>
@@ -278,8 +320,8 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
     <div class="reset">تحديث المهام بعد <b id="resetTimer">--:--:--</b></div>
   </section>
 
-  <section class="card holo" id="inventory">
-    <h2>المخزون</h2>
+  <section class="card holo" id="inventory" data-tip-sec="inventory">
+    <h2>المخزون<button class="qh" data-tip="inventory" type="button" aria-label="شرح المخزون">؟</button></h2>
     <div class="invgrid" id="invGrid"></div>
     <div class="itemcard">
       <div class="it" id="itemName">سيف الظل</div>
@@ -288,8 +330,8 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
     </div>
   </section>
 
-  <section class="card holo" id="tower">
-    <h2>برج التحدي</h2>
+  <section class="card holo" id="tower" data-tip-sec="tower">
+    <h2>برج التحدي<button class="qh" data-tip="tower" type="button" aria-label="شرح البرج">؟</button></h2>
     <div class="tower">
       <img class="towerimg" src="hero.jpg" alt="برج التحدي">
       <div class="towerinfo">
@@ -300,12 +342,25 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
     </div>
   </section>
 
-  <section class="card holo" id="shop">
-    <h2>المتجر</h2>
+  <section class="card holo" id="shop" data-tip-sec="shop">
+    <h2>المتجر<button class="qh" data-tip="shop" type="button" aria-label="شرح المتجر">؟</button></h2>
     <div id="shopList"></div>
   </section>
 
   <div class="foot">SYSTEM v1.0</div>
+</div>
+
+<!-- ================= GUIDE ================= -->
+<div id="guide" hidden>
+  <img class="gchar" src="guide.png" alt="المرشد">
+  <div class="bubble">
+    <div class="gname">SYSTEM · المرشد</div>
+    <div class="btxt" id="guideText"></div>
+    <div class="bbtns">
+      <button class="gbtn" id="gNext" type="button">التالي</button>
+      <button class="gbtn ghost" id="gOk" type="button">فهمت</button>
+    </div>
+  </div>
 </div>
 
 <!-- ================= LEVEL UP ================= -->
@@ -368,7 +423,7 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
   function load(){
     var d={name:'Shadow King',level:1,exp:0,gems:5250,gold:120000,hp:1000,str:150,spd:120,def:100,
       floor:1,doneEx:{},doneMiss:{},trainDone:false,inv:{sword:1,armor:1,dagger:2,potion:5,key:1,gem:10,map:3},
-      day:today(),week:weekKey(),tab:'daily',sel:'sword'};
+      day:today(),week:weekKey(),tab:'daily',sel:'sword',seen:{}};
     try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in d){if(o[k]!==undefined)d[k]=o[k];}}}catch(e){}
     if(d.day!==today()){d.doneEx={};d.trainDone=false;
       for(var k in d.doneMiss){if(k.charAt(0)==='d')delete d.doneMiss[k];}
@@ -388,7 +443,9 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
   function showApp(){
     if(started) return; started=true;
     intro.classList.add('fade-out');
-    setTimeout(function(){intro.style.display='none';app.hidden=false;window.scrollTo(0,0);},600);
+    setTimeout(function(){intro.style.display='none';app.hidden=false;window.scrollTo(0,0);
+      if(!(S.seen&&S.seen.home)){setTimeout(function(){showGuide('home');},700);}
+      startTips();},600);
   }
   function tryPlay(){
     var p=vid.play();
@@ -537,6 +594,61 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
   }
   setInterval(tickReset,1000);
 
+
+  /* ---------- guide / tips ---------- */
+  var TIPS={
+    home:'دي صفحتك — المستوى والخبرة والجواهر والذهب. كل ما تخلّص مهام بتزيد خبرة وجواهر.',
+    missions:'دي مهامك اليومية والأسبوعية والتعليمية. اضغط العب عشان تنفّذها وتاخد المكافأة.',
+    training:'دي المهمة اليومية: أربع تمارين بعدد عدّات. علّم على كل تمرين لما تخلصه.',
+    inventory:'دي حاجتك اللي جمعتها — سيوف ودروع وجرعات ومفاتيح وجواهر.',
+    shop:'هنا تشتري بالذهب.',
+    tower:'اطلع طابق ورا طابق لحد ١٠٠. كل ١٠ طوابق مكافأة.',
+    settings:'تغيّر اسمك أو تصفّر التقدم.'
+  };
+  var ORDER=['home','missions','training','inventory','shop','tower','settings'];
+  var gKey=null;
+  function guideOpen(){return !$('guide').hidden;}
+  function showGuide(key){
+    if(!TIPS[key]) return;
+    gKey=key;
+    $('guideText').textContent=TIPS[key];
+    $('guide').hidden=false;
+    if(!S.seen) S.seen={};
+    S.seen[key]=1; save();
+  }
+  function hideGuide(){$('guide').hidden=true; gKey=null;}
+  function scrollToSection(key){
+    var el=$(key); if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  $('gOk').addEventListener('click',hideGuide);
+  $('gNext').addEventListener('click',function(){
+    var i=ORDER.indexOf(gKey), nxt=ORDER[(i+1)%ORDER.length];
+    scrollToSection(nxt);
+    setTimeout(function(){showGuide(nxt);},260);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.qh'),function(b){
+    b.addEventListener('click',function(e){e.stopPropagation();showGuide(b.getAttribute('data-tip'));});
+  });
+  $('helpSettings').addEventListener('click',function(){showGuide('settings');});
+
+  /* auto-show a section's tip the first time it comes into view (after the intro) */
+  var seenNow={}, io=null;
+  function startTips(){
+    if(io||!('IntersectionObserver' in window)) return;
+    io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var k=en.target.getAttribute('data-tip-sec');
+        if(!k||seenNow[k]) return;
+        if(guideOpen()) return;
+        if(S.seen&&S.seen[k]) return;
+        seenNow[k]=1;
+        showGuide(k);
+      });
+    },{threshold:.45});
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tip-sec]'),function(el){io.observe(el);});
+  }
+
   /* ---------- events ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('.tabs button'),function(b){
     b.addEventListener('click',function(){S.tab=b.getAttribute('data-tab');save();renderMissions();});
@@ -557,6 +669,7 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
     if(n&&n.trim()){S.name=n.trim().slice(0,24);save();render();}
   });
   $('settingsBtn').addEventListener('click',function(){
+    if(!(S.seen&&S.seen.settings)){showGuide('settings');return;}
     if(window.confirm('تصفير التقدم وحذف البيانات المحفوظة؟')){
       try{localStorage.removeItem(KEY);}catch(e){}
       location.reload();
