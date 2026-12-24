@@ -635,21 +635,38 @@ h2{font-size:15px;margin:0 0 10px;color:#bfe3ff;letter-spacing:.3px;font-weight:
   });
   $('helpSettings').addEventListener('click',function(){showGuide('settings');});
 
-  /* auto-show a section's tip the first time it comes into view (after the intro) */
-  var seenNow={}, io=null;
+  /* auto-show a section's tip the first time it comes into view (after the intro).
+     Wait for the scroll to settle so a fast scroll shows only the section it lands on. */
+  var seenNow={}, io=null, ptimer=null;
+  function sectionAtFocus(){
+    var best=null, bestVis=0, bestTop=1e9, h=window.innerHeight;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-tip-sec]'),function(el){
+      var r=el.getBoundingClientRect();
+      var vis=Math.min(r.bottom,h)-Math.max(r.top,0);
+      if(vis<=0||r.top>h*0.4) return;
+      var k=el.getAttribute('data-tip-sec');
+      if(vis>bestVis+2||(Math.abs(vis-bestVis)<=2&&r.top<bestTop)){ bestVis=vis; bestTop=r.top; best=k; }
+    });
+    return best;
+  }
+  function settle(){
+    clearTimeout(ptimer);
+    ptimer=setTimeout(function(){
+      var k=sectionAtFocus();
+      if(!k||seenNow[k]||guideOpen()) return;
+      if(S.seen&&S.seen[k]) return;
+      seenNow[k]=1;
+      showGuide(k);
+    },700);
+  }
   function startTips(){
     if(io||!('IntersectionObserver' in window)) return;
     io=new IntersectionObserver(function(entries){
       entries.forEach(function(en){
         if(!en.isIntersecting) return;
-        var k=en.target.getAttribute('data-tip-sec');
-        if(!k||seenNow[k]) return;
-        if(guideOpen()) return;
-        if(S.seen&&S.seen[k]) return;
-        seenNow[k]=1;
-        showGuide(k);
+        settle();
       });
-    },{threshold:.45});
+    },{threshold:.35});
     Array.prototype.forEach.call(document.querySelectorAll('[data-tip-sec]'),function(el){io.observe(el);});
   }
 
