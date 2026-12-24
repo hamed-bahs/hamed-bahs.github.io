@@ -40,6 +40,10 @@
         });
     }
     function trim(s) { return String(s == null ? '' : s).replace(/^\s+|\s+$/g, ''); }
+    function cnt(n, one, two, many) {
+        n = Number(n) || 0;
+        return ar(n) + ' ' + (n === 1 ? one : (n === 2 ? two : (n >= 3 && n <= 10 ? many : one)));
+    }
     function words(s) {
         var t = trim(String(s || '').replace(/[«»ـ]/g, ' '));
         if (!t) return 0;
@@ -442,7 +446,9 @@
         };
         formEl.hidden = true;
         clearChips();
-        user('اكتب بحث: ' + point + (S.form.teacher ? ' — الطالب ' + student + ' / ' + S.form.teacher : ' — ' + student));
+        var line = 'اكتب بحث: ' + point + (S.form.teacher ? ' — الطالب ' + student + ' / ' + S.form.teacher : ' — ' + student);
+        user(line);
+        pushMsg({ r: 'u', t: line });
         runResearch();
     }
 
@@ -1142,7 +1148,7 @@
             S.chats.forEach(function (c) {
                 h.push('<button type="button" class="md-item' + (S.cur && S.cur.id === c.id ? ' on' : '') + '" data-chat="' + esc(c.id) + '">' +
                     '<span class="it">' + esc(c.title || 'محادثة جديدة') + '</span>' +
-                    '<span class="im">' + ar((c.msgs || []).length) + ' رسالة · ' + dt(c.updated) + '</span></button>');
+                    '<span class="im">' + cnt((c.msgs || []).length, 'رسالة', 'رسالتين', 'رسائل') + ' · ' + dt(c.updated) + '</span></button>');
             });
         }
         h.push('</div><div class="md-foot"><button type="button" id="md-out">تسجيل خروج</button></div>');
