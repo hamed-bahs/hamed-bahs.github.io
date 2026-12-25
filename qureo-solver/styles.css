@@ -1,0 +1,248 @@
+/* ============================================================
+   كيريو سولفر — ستايل
+   موبايل أولًا، عربي RTL، خط Cairo.
+   ============================================================ */
+
+:root {
+  --bg: #eef0fa;
+  --card: #ffffff;
+  --ink: #171a2e;
+  --muted: #6b7089;
+  --line: #e6e8f2;
+  --brand: #6c4bf4;
+  --brand-2: #a855f7;
+  --brand-soft: #f1edff;
+  --green: #16a34a;
+  --green-soft: #e8f8ee;
+  --red: #e11d48;
+  --red-soft: #ffe9ee;
+  --amber: #b45309;
+  --amber-soft: #fff5e2;
+  --radius: 20px;
+  --shadow: 0 10px 30px rgba(30, 25, 80, .08);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; padding: 0; }
+
+body {
+  font-family: 'Cairo', 'Tajawal', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(700px 420px at 110% -10%, rgba(168, 85, 247, .18), transparent 60%),
+    radial-gradient(600px 380px at -20% 8%, rgba(108, 75, 244, .16), transparent 60%);
+  background-attachment: fixed;
+  color: var(--ink);
+  line-height: 1.65;
+  font-size: 16px;
+  min-height: 100dvh;
+}
+
+button, input, select { font-family: inherit; font-size: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; }
+
+.wrap {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 22px 16px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* ============ الهيدر ============ */
+.head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.logo {
+  width: 54px; height: 54px;
+  flex: 0 0 auto;
+  border-radius: 17px;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+  font-weight: 800; font-size: 1.5rem; color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 12px 28px rgba(108, 75, 244, .35);
+}
+.head-text h1 { margin: 0; font-size: 1.35rem; letter-spacing: -.2px; }
+.head-text p { margin: 2px 0 0; color: var(--muted); font-size: .85rem; }
+
+/* ============ الكروت ============ */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 20px 18px;
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  font-size: .86rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px 15px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #f7f8fd;
+  margin-bottom: 16px;
+  outline: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+input:focus, select:focus { border-color: var(--brand); background: #fff; }
+select {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8'><path d='M1 1l5 5 5-5' fill='none' stroke='%236b7089' stroke-width='1.8' stroke-linecap='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: left 16px center;
+  padding-left: 38px;
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 15px 18px;
+  border-radius: 15px;
+  font-weight: 800;
+  font-size: 1rem;
+  color: #fff;
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  box-shadow: 0 10px 24px rgba(108, 75, 244, .32);
+  transition: transform .08s ease, opacity .2s ease;
+}
+.btn:active { transform: scale(.985); }
+.btn:disabled { opacity: .6; box-shadow: none; }
+
+.hint {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: .8rem;
+  color: var(--muted);
+  background: #f5f6fc;
+  padding: 10px;
+  border-radius: 12px;
+}
+.hint b { color: var(--ink); }
+
+.form-error {
+  background: var(--red-soft);
+  color: var(--red);
+  padding: 11px 13px;
+  border-radius: 12px;
+  font-size: .88rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.form-error[hidden] { display: none; }
+
+/* ============ نتيجة الحل ============ */
+.result[hidden] { display: none; }
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.status {
+  font-weight: 700;
+  font-size: .95rem;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pill {
+  flex: 0 0 auto;
+  background: var(--brand-soft);
+  color: var(--brand);
+  font-size: .78rem;
+  font-weight: 800;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.bar {
+  display: block;
+  height: 10px;
+  border-radius: 999px;
+  background: #ecebfa;
+  overflow: hidden;
+}
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  transition: width .3s ease;
+}
+
+.counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+.counts div {
+  background: #f8f8fe;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  text-align: center;
+}
+.counts b { display: block; font-size: 1.15rem; }
+.counts small { color: var(--muted); font-size: .76rem; }
+
+.console {
+  background: #15182b;
+  border-radius: 16px;
+  padding: 12px 14px;
+  min-height: 150px;
+  max-height: 40dvh;
+  overflow-y: auto;
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: .76rem;
+  line-height: 1.9;
+}
+.log { color: #b9bdd6; word-break: break-word; }
+.log.ok { color: #4ade80; }
+.log.bad { color: #fb7185; }
+.log.warn { color: #fbbf24; }
+.log.sep { color: #8b8fb3; font-weight: 700; margin-top: 6px; }
+
+/* ============ الخلاصة ============ */
+.done[hidden] { display: none; }
+.done b { display: block; font-size: 1.05rem; margin-bottom: 6px; }
+.done p { margin: 0; color: var(--muted); font-size: .92rem; }
+.done.ok { border-color: #bfe9cd; background: var(--green-soft); }
+.done.ok b { color: var(--green); }
+.done.warn { border-color: #f6e0a8; background: var(--amber-soft); }
+.done.warn b { color: var(--amber); }
+.link {
+  display: inline-block;
+  margin-top: 12px;
+  background: #fff;
+  color: var(--brand);
+  font-weight: 800;
+  font-size: .88rem;
+  padding: 9px 16px;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid #ddd6ff;
+}
+
+.foot {
+  margin: 18px 4px 0;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.8;
+  text-align: center;
+}
