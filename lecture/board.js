@@ -80,7 +80,7 @@
     if (p.showRadius !== false) {
       s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + r) + '" y2="' + cy + '" stroke="#2563eb" stroke-width="2.5" ' +
         'stroke-dasharray="6 5" class="draw"/>';
-      s += txt(cx + r / 2, cy - 10, p.radiusLabel || 'نق', { size: 14, fill: '#2563eb' });
+      s += txt(cx + r / 2, cy - 12, p.radiusLabel || 'نق', { size: 14, fill: '#2563eb' });
     }
     if (p.label) s += txt(cx, cy + r + 32, p.label, { size: 15 });
     return svg(s, 'circ');
@@ -91,8 +91,8 @@
     var s = '';
     s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y0 + '" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)" class="draw"/>';
     s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x0 + '" y2="' + y1 + '" stroke="#1f2937" stroke-width="2.5" marker-end="url(#arrow)" class="draw"/>';
-    s += txt(x1 - 6, y0 + 26, p.xLabel || 'س', { size: 15, anchor: 'end' });
-    s += txt(x0 - 12, y1 + 6, p.yLabel || 'ص', { size: 15, anchor: 'end' });
+    s += txt(x1 - 8, y0 + 26, p.xLabel || 'س', { size: 15, anchor: 'start' });
+    s += txt(x0 + 10, y1 + 4, p.yLabel || 'ص', { size: 15, anchor: 'start' });
 
     var pts = Array.isArray(p.points) ? p.points.filter(function (q) {
       return Array.isArray(q) && q.length >= 2;
@@ -185,7 +185,7 @@
     s += '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#0891b2" stroke-width="3.4" ' +
       'stroke-linecap="round" class="draw slow"/>';
     s += '<line x1="' + x0 + '" y1="' + (midY - amp) + '" x2="' + (x0 + 34) + '" y2="' + (midY - amp) + '" stroke="#0891b2" stroke-width="2" marker-end="url(#arrowC)" class="fade"/>';
-    s += txt(x0 + 46, midY - amp + 5, p.ampLabel || 'السعة', { size: 13, anchor: 'start', fill: '#0891b2' });
+    s += txt(x0 + 104, midY - amp - 8, p.ampLabel || 'السعة', { size: 13, anchor: 'start', fill: '#0891b2' });
     if (p.label) s += txt(200, 40, p.label, { size: 15, fill: '#0891b2' });
     return svg(s, 'wv');
   }
@@ -281,8 +281,8 @@
     var lines = wrap(String(p.text || p.label || ''), 30).slice(0, 7);
     var s = '';
     lines.forEach(function (l, i) {
-      s += '<circle cx="372" cy="' + (66 + i * 34) + '" r="4" fill="#0e7c6b" class="fade"/>';
-      s += txt(356, 72 + i * 34, l, { size: 16, anchor: 'end', weight: 600, fill: '#1f2937', cls: 'fade up' });
+      s += '<circle cx="378" cy="' + (66 + i * 34) + '" r="4" fill="#0e7c6b" class="fade"/>';
+      s += txt(366, 72 + i * 34, l, { size: 16, anchor: 'start', weight: 600, fill: '#1f2937', cls: 'fade up' });
     });
     return svg(s, 'tx');
   }
