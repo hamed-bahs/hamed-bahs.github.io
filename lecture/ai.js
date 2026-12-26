@@ -36,6 +36,36 @@
     });
   }
 
+  /* رسم تقريبي لما الذكاء الاصطناعي يكون واقف:
+     بنصطاد كلمات زي «مثلث/دائرة/محاور» ونرسم الشكل المناسب. */
+  var HINTS = [
+    { re: /مثلث/, shape: { type: 'triangle', params: { labels: ['أ', 'ب', 'ج'] }, caption: 'مثلث (رسم تقريبي)' } },
+    { re: /دائر/, shape: { type: 'circle', params: { label: 'دائرة' }, caption: 'دائرة (رسم تقريبي)' } },
+    { re: /(محور|احداثي|إحداثي|تمثيل بياني)/, shape: { type: 'axes', params: { xLabel: 'س', yLabel: 'ص', points: [[0, 0], [1, 2], [2, 4]] }, caption: 'محاور إحداثيات (رسم تقريبي)' } },
+    { re: /(موج|تردد|اهتزاز|إهتزاز)/, shape: { type: 'wave', params: { amp: 1, cycles: 2 }, caption: 'موجة (رسم تقريبي)' } },
+    { re: /(كسر|بسط|مقام)/, shape: { type: 'fraction', params: { num: '1', den: '2' }, caption: 'كسر (رسم تقريبي)' } },
+    { re: /(متجه|اتجاه القوة)/, shape: { type: 'vector', params: { x: 3, y: 2 }, caption: 'متجه (رسم تقريبي)' } },
+    { re: /(زاوية|شعاع)/, shape: { type: 'ray', params: { angleDeg: 45 }, caption: 'شعاع وزاوية (رسم تقريبي)' } },
+    { re: /(جدول|مقارنة بين)/, shape: { type: 'table', params: { headers: ['البند', 'القيمة'], rows: [['—', '—']] }, caption: 'جدول (رسم تقريبي)' } },
+    { re: /(معادل|قانون|نظرية)/, shape: { type: 'equation', params: { text: 'قانون الدرس' }, caption: 'معادلة (رسم تقريبي)' } },
+    { re: /(مساحة|مستطيل)/, shape: { type: 'rectangle', params: { w: 3, h: 2 }, caption: 'مستطيل (رسم تقريبي)' } }
+  ];
+
+  function localBoard(text) {
+    var t = String(text || '');
+    var out = [];
+    for (var i = 0; i < HINTS.length && out.length < 2; i++) {
+      if (HINTS[i].re.test(t)) out.push(HINTS[i].shape);
+    }
+    if (out.length) return out;
+    var words = (t.match(/[\u0621-\u064A]{4,}/g) || []).slice(0, 6);
+    return [{
+      type: 'text',
+      params: { text: words.join(' · ') || 'المحاضرة' },
+      caption: 'أهم الكلمات (رسم تقريبي)'
+    }];
+  }
+
   function analyze(text, opts) {
     opts = opts || {};
     var mode = opts.mode === 'final' ? 'final' : 'live';
@@ -59,14 +89,7 @@
     var segs = segments && segments.length ? segments : [{ t: 0, text: String(text || '') }];
     var a = global.Organizer ? global.Organizer.analyze(segs, title || '') : { title: 'محاضرة', summary: [], sections: [] };
 
-    var board = [];
-    if (a.keywords && a.keywords.length) {
-      board.push({
-        type: 'text',
-        params: { text: a.keywords.slice(0, 5).map(function (k) { return k.w; }).join(' · ') },
-        caption: 'أهم الكلمات في المحاضرة'
-      });
-    }
+    var board = localBoard(text);
 
     return {
       ok: true,
